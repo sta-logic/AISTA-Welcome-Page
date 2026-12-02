@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "AISTA Welcome Page",
+  "version": "3.0.0",
+  "description": "A customizable, offline-first New Tab dashboard",
+  "chrome_url_overrides": {
+    "newtab": "welcomepage.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https: blob:; connect-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "128": "favicon.png"
+  },
+  "permissions": []
+}

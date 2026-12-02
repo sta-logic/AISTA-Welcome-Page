@@ -1,0 +1,18 @@
+{
+  "name": "aista-welcome-page",
+  "version": "3.0.0",
+  "private": true,
+  "description": "A customizable, offline-first New Tab dashboard",
+  "license": "MIT",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch",
+    "fetch:fonts": "python scripts/fetch-fonts.py",
+    "fetch:icons": "python scripts/fetch-fontawesome.py",
+    "build:icons": "python scripts/build-icon-index.py",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

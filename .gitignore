@@ -1,0 +1,28 @@
+node_modules/
+package-lock.json
+
+# Local editor / OS cruft
+desktop.ini
+.DS_Store
+
+# Personal data exports produced by the dashboard's own Export button
+stavertex_backup_*.json
+
+# Personal backups (never published)
+SCREEN-BACKUP.*
+welcomepage-backup.json
+
+# Local planning and agent workspace
+docs/superpowers/
+.superpowers/
+.claude/
+
+# Not part of the public release (moved to local-backups/ during cleanup)
+assets/images/white-bg.jpg
+assets/images/white-bg2.jpg
+assets/images/white-bg4.jpg
+tailwind.js
+
+# Local backups and user data exports
+local-backups/
+aista-welcome-page-backup-*.json
