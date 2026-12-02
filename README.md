@@ -32,7 +32,7 @@ AISTA Welcome Page, saf HTML, CSS ve Vanilla JavaScript ile yazılmış, tamamen
 - **Akıllı arama çubuğu:** `youtube.com` gibi bir adres yazarsanız siteyi açar, diğer her şeyi Google'da arar.
 - **Navigasyon menüsü editörü:** Üst menüyü görsel editörle veya ham JSON ile düzenleyin.
 - **Link davranışı:** Genel "Yeni sekmede aç" ayarı ve kısayol bazında ezme seçeneği.
-- **Yedekleme:** Yalnızca bu uygulamanın verisini dışa aktarır; eski sürümlerin yedeklerini de kabul eder.
+- **Yedekleme:** Yalnızca bu uygulamanın verisini içeren JSON yedeği dışa ve içe aktarılır.
 - **Açık ve koyu mod.**
 
 Tüm özelliklerin ayrıntıları için [Özellik Referansı](./docs/features.md) sayfasına bakabilirsiniz.
@@ -73,7 +73,7 @@ AISTA-Welcome-Page/
 │   └── images/                  # Logo ve varsayılan duvar kâğıdı
 ├── js/
 │   ├── core.js                  # Güvenlik yardımcıları (kaçış, URL ve renk denetimi)
-│   ├── storage.js               # localStorage, eski sürümden geçiş, yedek okuma/yazma
+│   ├── storage.js               # localStorage okuma/yazma ve yedekleme
 │   ├── i18n.js                  # Dil algılama ve çeviri motoru
 │   ├── locales/                 # tr.js ve en.js sözlükleri
 │   ├── data/icons.js            # Üretilmiş ikon indeksi
@@ -100,7 +100,7 @@ AISTA-Welcome-Page/
 
 ## Dokümantasyon
 
-1. [Mimari ve Genel Bakış](./docs/overview.md): modüller, yükleme sırası, `localStorage` anahtarları, eski sürümden geçiş ve yedek dosya biçimi.
+1. [Mimari ve Genel Bakış](./docs/overview.md): modüller, yükleme sırası, `localStorage` anahtarları ve yedek dosya biçimi.
 2. [Özellik Referansı](./docs/features.md): koleksiyonlar, düzenleme modu, ikon seçici, ayarlar ve yedekleme ayrıntıları.
 3. [Kullanım Kılavuzu](./docs/usage.md): kurulum yolları, kısayol ve ikon ekleme, yedekleme ve geliştirme.
 

@@ -32,7 +32,7 @@ AISTA Welcome Page is a new tab dashboard written in plain HTML, CSS and vanilla
 - **Smart search bar:** type an address such as `youtube.com` to open the site; everything else is searched on Google.
 - **Navigation menu editor:** edit the top menu with the visual editor or as raw JSON.
 - **Link behaviour:** a global "Open in new tab" setting with a per-shortcut override.
-- **Backup:** exports only this app's data and also accepts backups from older versions.
+- **Backup:** export and import a JSON backup that contains only this app's data.
 - **Light and dark mode.**
 
 See the [Feature Reference](./docs/features.md) (Turkish) for every detail.
@@ -73,7 +73,7 @@ AISTA-Welcome-Page/
 │   └── images/                  # Logo and default wallpaper
 ├── js/
 │   ├── core.js                  # Safety helpers (escaping, URL and colour checks)
-│   ├── storage.js               # localStorage, migration from old versions, backup read/write
+│   ├── storage.js               # localStorage read/write and backups
 │   ├── i18n.js                  # Language detection and translation engine
 │   ├── locales/                 # tr.js and en.js dictionaries
 │   ├── data/icons.js            # Generated icon index
@@ -102,7 +102,7 @@ AISTA-Welcome-Page/
 
 The detailed documents are in Turkish.
 
-1. [Architecture and Overview](./docs/overview.md): modules, load order, `localStorage` keys, migration from old versions and the backup file format.
+1. [Architecture and Overview](./docs/overview.md): modules, load order, `localStorage` keys and the backup file format.
 2. [Feature Reference](./docs/features.md): collections, edit mode, icon picker, settings and backup details.
 3. [Usage Guide](./docs/usage.md): install options, adding shortcuts and icons, backup and development.
 

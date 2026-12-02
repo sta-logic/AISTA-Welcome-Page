@@ -71,7 +71,6 @@ Sağ üstteki **dişli** simgesi paneli açar.
 
 - **Dışa Aktar:** Yalnızca bu uygulamanın verisini içeren `aista-welcome-page-backup-YYYY-MM-DD.json` dosyasını indirir. Üst çubuktaki indirme simgesi de aynı işi yapar.
 - **İçe Aktar:** Bir yedek dosyası seçilir; geri yüklenecek ve atlanacak alanlar onay penceresinde listelenir. Onaydan sonra mevcut veriler güvenlik kopyasına alınır, yedek yazılır ve sayfa yenilenir.
-- Eski sürümle alınmış yedekler de kabul edilir.
 
 ## 8. Tema
 

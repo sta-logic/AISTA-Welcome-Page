@@ -16,7 +16,7 @@ Her dosya kendini `window.AWP` nesnesine ekler ve yüklenirken DOM'a dokunmaz; t
 | Dosya | Namespace | Sorumluluk |
 | :--- | :--- | :--- |
 | `js/core.js` | `AWP.safe` | HTML kaçışı, URL protokol izin listesi, renk normalleştirme, CSS `url()` güvenliği |
-| `js/storage.js` | `AWP.storage` | Önekli okuma/yazma, eski sürümden geçiş, yedek dışa/içe aktarma |
+| `js/storage.js` | `AWP.storage` | Önekli okuma/yazma, anahtar geçişi, yedek dışa/içe aktarma |
 | `js/locales/tr.js`, `en.js` | `AWP.locales` | Arayüz sözlükleri |
 | `js/i18n.js` | `AWP.i18n` | Dil algılama, `t()` çevirisi, statik metinlerin uygulanması |
 | `js/defaults.js` | `AWP.defaults` | İlk kurulum içeriği |
@@ -41,7 +41,7 @@ Yükleme sırası `welcomepage.html` içinde sabittir: `core`, `storage`, `local
 
 ## Başlatma Döngüsü
 
-1. `storage.migrateLegacy()` eski sürümün verisini gerekiyorsa taşır.
+1. `storage.migrateLegacy()` önek olmadan saklanmış verileri gerekiyorsa önekli anahtarlara taşır.
 2. `collections.load()` koleksiyonları ve ayarları yükler; eksik veriler varsayılanlarla tamamlanır.
 3. Dil seçilir (kayıtlı tercih, yoksa tarayıcı dili) ve statik metinler uygulanır.
 4. Olaylar bağlanır, tema uygulanır.
@@ -70,14 +70,13 @@ Tüm anahtarlar `awp.` önekiyle saklanır. Bu önek, aynı `file://` origin'ini
 
 Kısayol öğeleri `id`, `name`, `color`, `url` ve koleksiyona göre `icon`, `image`, `subtitle`, `newTab` alanlarını taşır. `image` alanı yalnızca `data:image/png` biçiminde bir görsel olabilir.
 
-## Eski Sürümden Geçiş
+## Anahtar Geçişi
 
-Önceki sürüm aynı verileri önek olmadan saklıyordu. İlk açılışta:
+Önek olmadan saklanmış uygulama anahtarları (`topIcons`, `appConfigs` vb.) bulunursa ilk açılışta önekli adlara taşınır:
 
-- Hiç `awp.` anahtarı yoksa ve eski `appConfigs` (nesne) ile `topIcons` (dizi) geçerliyse, uygulama anahtarları önekli adlara kopyalanır. Başka uygulamalara ait anahtarlara dokunulmaz.
-- Eski anahtarlar silinmez.
-- Eski duvar kâğıdı yolu `assets/images/white-bg3.jpg` otomatik olarak `assets/images/background.jpg` olarak güncellenir.
-- Kopyalama yarıda kalırsa yazılan anahtarlar geri alınır, `awp.migrationPending` işaretlenir ve geçiş sonraki açılışlarda başarılı olana kadar yeniden denenir.
+- Taşıma yalnızca `appConfigs` (nesne) ve `topIcons` (dizi) geçerliyse yapılır; başka uygulamalara ait anahtarlara dokunulmaz.
+- Kaynak anahtarlar silinmez.
+- Taşıma yarıda kalırsa yazılan anahtarlar geri alınır, `awp.migrationPending` işaretlenir ve işlem sonraki açılışlarda başarılı olana kadar yeniden denenir.
 
 ## Yedek Dosya Biçimi
 
@@ -95,7 +94,7 @@ Dışa aktarma `aista-welcome-page-backup-YYYY-MM-DD.json` dosyasını üretir:
 }
 ```
 
-İçe aktarma bu biçimi ve eski sürümün düz biçimini (anahtarlar doğrudan kökte) kabul eder. Yalnızca uygulama anahtarları işlenir; bozuk değerler reddedilir ve onay penceresinde listelenir. Yazmadan önce mevcut veriler `awp.preImport` altına kopyalanır; yazma yarıda kalırsa önceki değerler geri yüklenir.
+İçe aktarma bu biçimi ve anahtarların doğrudan kökte durduğu düz biçimi kabul eder. Yalnızca uygulama anahtarları işlenir; bozuk değerler reddedilir ve onay penceresinde listelenir. Yazmadan önce mevcut veriler `awp.preImport` altına kopyalanır; yazma yarıda kalırsa önceki değerler geri yüklenir.
 
 ## Güvenlik
 
